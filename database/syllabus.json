@@ -1,0 +1,528 @@
+{
+  "Artificial Intelligence and Machine Learning": [
+    [
+      "Problem Solving",
+      [
+        "Introduction to AI",
+        "AI applications",
+        "Problem-solving agents",
+        "Search algorithms",
+        "Uninformed search strategies",
+        "Heuristic search strategies",
+        "Local search",
+        "Optimization problems",
+        "Adversarial search",
+        "Constraint satisfaction problems"
+      ]
+    ],
+    [
+      "Probabilistic Reasoning",
+      [
+        "Acting under uncertainty",
+        "Bayesian inference",
+        "Naive Bayes models",
+        "Probabilistic reasoning",
+        "Bayesian networks",
+        "Exact inference in Bayesian networks",
+        "Approximate inference in Bayesian networks",
+        "Causal networks"
+      ]
+    ],
+    [
+      "Supervised Learning",
+      [
+        "Introduction to machine learning",
+        "Least-squares linear regression",
+        "Single-variable regression",
+        "Multiple-variable regression",
+        "Bayesian linear regression",
+        "Gradient descent",
+        "Linear classification",
+        "Discriminant function",
+        "Probabilistic discriminative models",
+        "Logistic regression",
+        "Probabilistic generative models",
+        "Naive Bayes",
+        "Maximum-margin classifier",
+        "Support vector machine",
+        "Decision tree",
+        "Random forests"
+      ]
+    ],
+    [
+      "Ensemble Techniques and Unsupervised Learning",
+      [
+        "Combining multiple learners",
+        "Model combination schemes",
+        "Voting",
+        "Ensemble learning",
+        "Bagging",
+        "Boosting",
+        "Stacking",
+        "Unsupervised learning",
+        "K-means",
+        "Instance-based learning",
+        "K-nearest neighbours",
+        "Gaussian mixture models",
+        "Expectation maximization"
+      ]
+    ],
+    [
+      "Neural Networks",
+      [
+        "Artificial neural networks",
+        "Network structures",
+        "Perceptron",
+        "Multilayer perceptron",
+        "Activation functions",
+        "Network training",
+        "Learning in multilayer networks",
+        "Learning neural network structures",
+        "Handwritten digit recognition",
+        "Word senses",
+        "House-price prediction"
+      ]
+    ]
+  ],
+  "Database Management Systems": [
+    [
+      "Database System Concept",
+      [
+        "Purpose of database systems",
+        "Views of data",
+        "Database languages",
+        "Database design",
+        "Database system architecture",
+        "Data models",
+        "Data dictionary",
+        "Database administration",
+        "Entity-Relationship model",
+        "Enhanced ER model"
+      ]
+    ],
+    [
+      "Relational Database",
+      [
+        "Structure of relational databases",
+        "Integrity constraints",
+        "Relational algebra",
+        "Relational calculus",
+        "SQL",
+        "Views",
+        "Joins",
+        "Functions",
+        "Procedures",
+        "Triggers"
+      ]
+    ],
+    [
+      "Database Design",
+      [
+        "Functional dependencies",
+        "Decomposition",
+        "Lossless decomposition",
+        "First normal form",
+        "Second normal form",
+        "Third normal form",
+        "Dependency preservation",
+        "Boyce-Codd normal form",
+        "Multivalued dependencies",
+        "Fourth normal form",
+        "Join dependencies",
+        "Fifth normal form"
+      ]
+    ],
+    [
+      "Physical Database Design and Query Processing",
+      [
+        "Storage and file structure",
+        "RAID",
+        "File organization",
+        "Organization of records in files",
+        "Data dictionary storage",
+        "Indexing",
+        "Hashing",
+        "Ordered indices",
+        "B-tree index files",
+        "B+ tree index files",
+        "Multiple-key access",
+        "Static hashing",
+        "Dynamic hashing",
+        "Bitmap indices",
+        "Query processing"
+      ]
+    ],
+    [
+      "Transaction Processing",
+      [
+        "Transactions",
+        "Desirable transaction properties",
+        "Serializability",
+        "Concurrency control",
+        "Lock-based protocols",
+        "Timestamp-based protocols",
+        "Validation-based protocols",
+        "Recovery systems"
+      ]
+    ]
+  ],
+  "Foundation of Data Science": [
+    [
+      "Introduction",
+      [
+        "Benefits of data science",
+        "Uses of data science",
+        "Facets of data",
+        "Data science process overview",
+        "Defining research goals",
+        "Retrieving data",
+        "Data preparation",
+        "Exploratory data analysis",
+        "Building the model",
+        "Presenting findings",
+        "Building applications",
+        "Data mining",
+        "Data warehousing",
+        "Basic statistical descriptions"
+      ]
+    ],
+    [
+      "Describing Data",
+      [
+        "Types of data",
+        "Types of variables",
+        "Tables",
+        "Graphs",
+        "Averages",
+        "Variability",
+        "Normal distributions",
+        "Standard scores",
+        "Z scores"
+      ]
+    ],
+    [
+      "Describing Relationships",
+      [
+        "Correlation",
+        "Scatter plots",
+        "Correlation coefficient",
+        "Computational formula for correlation coefficient",
+        "Regression",
+        "Regression line",
+        "Least-squares regression line",
+        "Standard error of estimate",
+        "Interpretation of r-squared",
+        "Multiple regression equations",
+        "Regression toward the mean"
+      ]
+    ],
+    [
+      "Python Libraries for Data Wrangling",
+      [
+        "NumPy arrays",
+        "Array aggregations",
+        "Computations on arrays",
+        "Array comparisons",
+        "Masks",
+        "Boolean logic",
+        "Fancy indexing",
+        "Structured arrays",
+        "Pandas data manipulation",
+        "Data indexing",
+        "Data selection",
+        "Operating on data",
+        "Missing data",
+        "Hierarchical indexing",
+        "Combining datasets",
+        "Aggregation and grouping",
+        "Pivot tables"
+      ]
+    ],
+    [
+      "Data Visualization",
+      [
+        "Importing Matplotlib",
+        "Line plots",
+        "Scatter plots",
+        "Visualizing errors",
+        "Density plots",
+        "Contour plots",
+        "Histograms",
+        "Legends",
+        "Colors",
+        "Subplots",
+        "Text and annotation",
+        "Customization",
+        "Three-dimensional plotting",
+        "Geographic data with Basemap",
+        "Visualization with Seaborn"
+      ]
+    ]
+  ],
+  "Theory of Computation": [
+    [
+      "Automata",
+      [
+        "Finite automata",
+        "Central concepts of automata theory",
+        "Deterministic finite automata",
+        "Non-deterministic finite automata",
+        "Finite automata with epsilon transitions",
+        "Equivalence of epsilon-NFA and DFA",
+        "Automata minimization"
+      ]
+    ],
+    [
+      "Regular Expressions",
+      [
+        "Regular expressions",
+        "Manipulation of regular expressions",
+        "Equivalence between regular expressions and finite automata",
+        "Interconversion of RE and FA",
+        "Pumping lemma",
+        "Closure properties of regular sets",
+        "Decision properties of regular languages"
+      ]
+    ],
+    [
+      "Context Free Grammar",
+      [
+        "Context-free grammars",
+        "Derivation trees",
+        "Ambiguity in context-free grammars",
+        "Applications of context-free grammars",
+        "Normal forms",
+        "Chomsky normal form",
+        "Greibach normal form"
+      ]
+    ],
+    [
+      "Push Down Automata and Turing Machine",
+      [
+        "Pushdown automata",
+        "Languages of PDA",
+        "Equivalence of PDA and CFG",
+        "Turing machine",
+        "Programming techniques of Turing machine",
+        "Types of Turing machine"
+      ]
+    ],
+    [
+      "Classes of Problems",
+      [
+        "Non-recursively enumerable languages",
+        "Universal Turing machine",
+        "Rice's theorem",
+        "Properties of recursively enumerable languages",
+        "Post's correspondence problem",
+        "Classes P and NP",
+        "NP-complete problem"
+      ]
+    ]
+  ],
+  "Advanced Java Programming": [
+    [
+      "Wrapper Classes and Collections",
+      [
+        "Wrapper classes",
+        "Autoboxing",
+        "Unboxing",
+        "Cloneable interface",
+        "Introduction to I/O",
+        "I/O operations",
+        "Object serialization",
+        "Collection framework",
+        "Collection interface",
+        "List",
+        "ArrayList",
+        "LinkedList",
+        "Sorting lists",
+        "Iterators",
+        "Generics",
+        "Set",
+        "Map",
+        "HashMap",
+        "Sorted maps",
+        "Custom objects"
+      ]
+    ],
+    [
+      "HTML and CSS",
+      [
+        "HTML introduction",
+        "HTML elements",
+        "Basic tags",
+        "Formatting tags",
+        "Layout tags",
+        "Semantic tags",
+        "Tables",
+        "Forms",
+        "Frames",
+        "HTML5",
+        "CSS introduction",
+        "CSS types",
+        "Selectors",
+        "Formatting with CSS",
+        "Links and lists",
+        "CSS box model",
+        "CSS3"
+      ]
+    ],
+    [
+      "JavaScript",
+      [
+        "JavaScript introduction",
+        "Variables",
+        "Data types",
+        "Functions",
+        "Strings",
+        "Events",
+        "Objects",
+        "Arrays",
+        "Event handling",
+        "JavaScript validation",
+        "Regular expressions"
+      ]
+    ],
+    [
+      "Servlets and Database Connectivity",
+      [
+        "Introduction to servlets",
+        "Servlet lifecycle",
+        "Servlet GET and POST requests",
+        "Servlet configuration",
+        "Servlet context",
+        "JDBC introduction",
+        "Oracle 11g",
+        "SELECT statement",
+        "Restricting and sorting data",
+        "DML",
+        "DDL",
+        "DCL",
+        "JDBC connection",
+        "Executing queries",
+        "Processing results",
+        "Metadata",
+        "PreparedStatement",
+        "CallableStatement",
+        "Transactions"
+      ]
+    ],
+    [
+      "JSP and XML",
+      [
+        "JSP overview",
+        "JSP architecture",
+        "Lifecycle",
+        "JSP scripting elements",
+        "Directives",
+        "Actions",
+        "Implicit objects",
+        "XML introduction",
+        "Document Type Definition",
+        "XML namespaces",
+        "XML schema",
+        "XSLT"
+      ]
+    ]
+  ],
+  "Environmental Science and Engineering": [
+    [
+      "Environment and Biodiversity",
+      [
+        "Environment scope and importance",
+        "Ecosystem structure",
+        "Ecosystem function",
+        "Types of biodiversity",
+        "Genetic diversity",
+        "Species diversity",
+        "Ecosystem diversity",
+        "Values of biodiversity",
+        "India as a mega-diversity nation",
+        "Biodiversity hotspots",
+        "Threats to biodiversity",
+        "Habitat loss",
+        "Poaching of wildlife",
+        "Man-wildlife conflicts",
+        "Endangered species of India",
+        "Endemic species of India",
+        "Conservation of biodiversity",
+        "In-situ conservation",
+        "Ex-situ conservation"
+      ]
+    ],
+    [
+      "Environmental Pollution",
+      [
+        "Pollution",
+        "Causes of pollution",
+        "Effects of pollution",
+        "Preventive measures",
+        "Water pollution",
+        "Soil pollution",
+        "Air pollution",
+        "Noise pollution",
+        "Solid waste management",
+        "Methods of solid-waste disposal",
+        "Sources of solid waste",
+        "Hazardous waste management",
+        "E-waste",
+        "Environmental protection",
+        "Air acts",
+        "Water acts"
+      ]
+    ],
+    [
+      "Renewable Sources of Energy",
+      [
+        "Energy management",
+        "Energy conservation",
+        "New energy sources",
+        "Types of new energy sources",
+        "Hydrogen energy",
+        "Geothermal energy",
+        "Solar energy",
+        "Wind energy",
+        "Biomass energy",
+        "Applications of hydrogen energy",
+        "Ocean energy resources",
+        "Tidal energy conversion"
+      ]
+    ],
+    [
+      "E-Waste and its Management",
+      [
+        "E-waste",
+        "Sources of e-waste",
+        "Hazardous substances in e-waste",
+        "Chlorinated compounds",
+        "Heavy metals",
+        "Need for e-waste management",
+        "Management of e-waste",
+        "Inventory management",
+        "Production-process modification",
+        "Disposal treatment",
+        "Incineration",
+        "Acid baths",
+        "Landfills"
+      ]
+    ],
+    [
+      "Batteries and Recycling of E-Waste",
+      [
+        "Battery types",
+        "Battery lifecycle",
+        "Mobile battery lifecycle",
+        "Laptop battery lifecycle",
+        "Battery maintenance",
+        "Battery recycling process",
+        "Lead-acid battery",
+        "Lithium-ion battery",
+        "Benefits of recycling battery",
+        "Recycling of computing devices",
+        "Mobile phones",
+        "PCB and servers"
+      ]
+    ]
+  ]
+}
