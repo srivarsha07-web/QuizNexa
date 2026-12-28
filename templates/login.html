@@ -15,10 +15,42 @@
             <input name="reg_no" required>
         </label>
 
-        <label>
-            Password
-            <input type="password" name="password" required>
-        </label>
+      
+<label>
+    Password
+    <div style="display:flex; align-items:center; gap:8px;">
+        <input
+            type="password"
+            name="password"
+            id="loginPassword"
+            required
+            style="flex:1;"
+        >
+        <button
+            type="button"
+            id="togglePassword"
+            style="padding:10px; cursor:pointer;"
+            aria-label="Show password"
+        >👁</button>
+    </div>
+</label>
+
+<script>
+document.getElementById("togglePassword").addEventListener("click", function () {
+    const password = document.getElementById("loginPassword");
+
+    if (password.type === "password") {
+        password.type = "text";
+        this.textContent = "🙈";
+        this.setAttribute("aria-label", "Hide password");
+    } else {
+        password.type = "password";
+        this.textContent = "👁";
+        this.setAttribute("aria-label", "Show password");
+    }
+});
+</script>
+
 
         <button class="btn primary">Login</button>
 
