@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="panel narrow">
+
+    <div class="eyebrow">ACCOUNT VERIFICATION</div>
+
+    <h1>Verify OTP</h1>
+
+    <p class="muted">
+        Enter the 6-digit OTP sent to your registered email.
+        The OTP expires in 5 minutes.
+    </p>
+
+    <form method="post" class="form">
+
+        <label>
+            Enter OTP
+            <input
+                type="text"
+                name="otp"
+                maxlength="6"
+                minlength="6"
+                pattern="[0-9]{6}"
+                inputmode="numeric"
+                placeholder="Enter 6-digit OTP"
+                required
+            >
+        </label>
+
+        <button class="btn primary" type="submit">
+            Verify OTP
+        </button>
+
+    </form>
+
+    <form method="post" action="{{ url_for('resend_otp') }}">
+        <button class="btn" type="submit">
+            Resend OTP
+        </button>
+    </form>
+
+    <p class="muted">
+        <a href="{{ url_for('forgot_password') }}">
+            Back to Forgot Password
+        </a>
+    </p>
+
+</div>
+
+{% endblock %}
