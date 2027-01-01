@@ -1,5 +1,6 @@
 
 
+
 import os
 import sqlite3
 import secrets
@@ -33,7 +34,7 @@ app = Flask(__name__)
 
 app.secret_key = os.environ.get("QUIZNEXA_SECRET") or secrets.token_hex(32)
 
-app.config["PERMANENT_SESSION_LIFETIME"] = timedelta(days=30)
+app.config["PERMANENT_SESSION_LIFETIME"] = timedelta(hours=4)
 app.config["SESSION_COOKIE_HTTPONLY"] = True
 app.config["SESSION_COOKIE_SAMESITE"] = "Lax"
 
@@ -1163,6 +1164,14 @@ def admin_dashboard():
             """
         ).fetchone()
 
+        students = [dict(row) for row in c.execute(
+            """
+            SELECT name, reg_no, department, year, created_at
+            FROM students
+            ORDER BY id DESC
+            """
+        ).fetchall()]
+
         recent = c.execute(
             """
             SELECT
@@ -1210,6 +1219,7 @@ def admin_dashboard():
     return render_template(
         "admin_dashboard.html",
         totals=totals,
+        students=students,
         recent=recent,
         leaderboard=leaderboard,
         bysubject=bysubject
@@ -1500,4 +1510,5 @@ if __name__ == "__main__":
         port=5002,
         debug=False
     )
+
 
