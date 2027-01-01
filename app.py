@@ -1137,36 +1137,40 @@ def history():
 # ADMIN LOGIN
 # --------------------------------------------------
 
+
+# ADMIN LOGIN
 @app.route("/admin", methods=["GET", "POST"])
 def admin_login():
-
     if request.method == "POST":
+        username = request.form.get("username", "").strip()
+        password = request.form.get("password", "")
 
-        with db() as c:
+        if not username or not password:
+            flash("Enter username and password.")
+            return redirect(url_for("admin_login"))
 
-            a = c.execute(
-                "SELECT * FROM admins WHERE username=?",
-                (request.form.get("username", ""),)
-            ).fetchone()
+        if len(password) < 8:
+            flash("Password must contain at least 8 characters.")
+            return redirect(url_for("admin_login"))
 
-        if a and check_password_hash(
-            a["password_hash"],
-            request.form.get("password", "")
-        ):
+        conn = db()
+        admin = conn.execute(
+            "SELECT * FROM admins WHERE username = ?",
+            (username,)
+        ).fetchone()
+        conn.close()
 
+        if admin and check_password_hash(admin["password"], password):
             session.clear()
-            session["admin"] = True
+            session.permanent = True
+            session["admin_id"] = admin["id"]
+            return redirect(url_for("admin_dashboard"))
 
-            return redirect(
-                url_for("admin_dashboard")
-            )
-
-        flash(
-            "Invalid administrator credentials.",
-            "error"
-        )
+        flash("Invalid administrator credentials.")
+        return redirect(url_for("admin_login"))
 
     return render_template("admin.html")
+
 
 
 # --------------------------------------------------
