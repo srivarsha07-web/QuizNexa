@@ -1,28 +1,124 @@
-{% extends "base.html" %} {% block content %}
-ADMINISTRATION
-Admin dashboard
-Manage questions
-Registered students{{ totals.students }}
-Quiz attempts{{ totals.attempts }}
-Subjects6
-Registered students
-{% for s in students %} {% else %} {% endfor %}
-Student	Reg. no.	Department	Year	Registered date
-{{ s.name }}	{{ s.reg_no }}	{{ s.department }}	{{ s.year }}	{{ s.created_at[:10] if s.created_at else "—" }}
-No registered students yet.
-Subject-wise attempts
-{% for s in bysubject %}
-{{ s.name }}
-{{ s.n }}
-{% endfor %}
-Leaderboard · Highest percentage first
-{% for a in leaderboard %} {% else %} {% endfor %}
-Student	Reg. no.	Department	Subject	Unit	Level	Marks	Date
-{{ a.name }}	{{ a.reg_no }}	{{ a.department }}	{{ a.subject }}	{{ a.unit }}	{{ a.difficulty }}	{{ a.correct }}/{{ a.total }} · {{ a.percentage }}%	{{ a.submitted_at[:10] }}
-No quiz attempts yet.
-Recent attempts
-{% for a in recent %} {% else %} {% endfor %}
-Student	Subject	Unit	Score	Date
-{{ a.name }}	{{ a.subject }}	{{ a.unit }}	{{ a.correct }}/{{ a.total }}	{{ a.submitted_at[:16] }}
-No attempts yet.
+
+
+{% extends "base.html" %}
+{% block content %}
+
+<div class="panel">
+    <h1>Admin Dashboard</h1>
+    <p>Manage questions and monitor student performance.</p>
+
+    <div class="stats">
+        <div>
+            <h3>Registered Students</h3>
+            <h2>{{ totals.students }}</h2>
+        </div>
+        <div>
+            <h3>Quiz Attempts</h3>
+            <h2>{{ totals.attempts }}</h2>
+        </div>
+        <div>
+            <h3>Subjects</h3>
+            <h2>6</h2>
+        </div>
+    </div>
+
+    <h2>Registered Students</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Student</th>
+                <th>Reg. No.</th>
+                <th>Department</th>
+                <th>Year</th>
+                <th>Registered Date</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for s in students %}
+            <tr>
+                <td>{{ s.name }}</td>
+                <td>{{ s.reg_no }}</td>
+                <td>{{ s.department }}</td>
+                <td>{{ s.year }}</td>
+                <td>{{ s.created_at[:10] if s.created_at else "—" }}</td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="5">No registered students yet.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <h2>Subject-wise Attempts</h2>
+    {% for s in bysubject %}
+        <p>{{ s.name }} — {{ s.n }}</p>
+    {% else %}
+        <p>No subject attempts yet.</p>
+    {% endfor %}
+
+    <h2>Leaderboard · Highest Percentage First</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Student</th>
+                <th>Reg. No.</th>
+                <th>Department</th>
+                <th>Subject</th>
+                <th>Unit</th>
+                <th>Level</th>
+                <th>Marks</th>
+                <th>Date</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for a in leaderboard %}
+            <tr>
+                <td>{{ a.name }}</td>
+                <td>{{ a.reg_no }}</td>
+                <td>{{ a.department }}</td>
+                <td>{{ a.subject }}</td>
+                <td>{{ a.unit }}</td>
+                <td>{{ a.difficulty }}</td>
+                <td>{{ a.correct }}/{{ a.total }} · {{ a.percentage }}%</td>
+                <td>{{ a.submitted_at[:10] }}</td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="8">No quiz attempts yet.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <h2>Recent Attempts</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Student</th>
+                <th>Subject</th>
+                <th>Unit</th>
+                <th>Score</th>
+                <th>Date</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for a in recent %}
+            <tr>
+                <td>{{ a.name }}</td>
+                <td>{{ a.subject }}</td>
+                <td>{{ a.unit }}</td>
+                <td>{{ a.correct }}/{{ a.total }}</td>
+                <td>{{ a.submitted_at[:16] }}</td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="5">No attempts yet.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
 {% endblock %}
+
