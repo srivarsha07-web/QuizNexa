@@ -34,7 +34,7 @@ app = Flask(__name__)
 
 app.secret_key = os.environ.get("QUIZNEXA_SECRET") or secrets.token_hex(32)
 
-app.config["PERMANENT_SESSION_LIFETIME"] = timedelta(hours=4)
+app.config["PERMANENT_SESSION_LIFETIME"] = timedelta(days=30)
 app.config["SESSION_COOKIE_HTTPONLY"] = True
 app.config["SESSION_COOKIE_SAMESITE"] = "Lax"
 
