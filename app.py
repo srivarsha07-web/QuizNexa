@@ -514,41 +514,40 @@ def register():
 # STUDENT LOGIN
 # --------------------------------------------------
 
+
+# STUDENT LOGIN
 @app.route("/login", methods=["GET", "POST"])
 def login():
-
     if request.method == "POST":
+        reg_no = request.form.get("reg_no", "").strip()
+        password = request.form.get("password", "")
 
-        with db() as c:
+        if not reg_no or not password:
+            flash("Please enter registration number and password.")
+            return redirect(url_for("login"))
 
-            s = c.execute(
-                "SELECT * FROM students WHERE reg_no=?",
-                (
-                    request.form.get(
-                        "reg_no", ""
-                    ).strip().upper(),
-                )
-            ).fetchone()
+        if len(password) < 8:
+            flash("Password must contain at least 8 characters.")
+            return redirect(url_for("login"))
 
-        if s and check_password_hash(
-            s["password_hash"],
-            request.form.get("password", "")
-        ):
+        conn = db()
+        student = conn.execute(
+            "SELECT * FROM students WHERE reg_no = ?",
+            (reg_no,)
+        ).fetchone()
+        conn.close()
 
+        if student and check_password_hash(student["password"], password):
             session.clear()
-
-            session["student_id"] = s["id"]
-            session["student_name"] = s["name"]
             session.permanent = True
-
+            session["student_id"] = student["id"]
             return redirect(url_for("dashboard"))
 
-        flash(
-            "Invalid register number or password.",
-            "error"
-        )
+        flash("Invalid registration number or password.")
+        return redirect(url_for("login"))
 
     return render_template("login.html")
+
 
 
 # --------------------------------------------------
