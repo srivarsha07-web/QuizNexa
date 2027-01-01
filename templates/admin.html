@@ -1,1 +1,63 @@
-{% extends "base.html" %}{% block content %}<div class="panel narrow"><div class="eyebrow">RESTRICTED ACCESS</div><h1>Administrator login</h1><form method="post" class="form"><label>Username<input name="username" required></label><label>Password<input type="password" name="password" required></label><button class="btn primary">Sign in</button></form></div>{% endblock %}
+
+{% extends "base.html" %}
+{% block content %}
+
+<div class="panel narrow">
+
+    <div class="eyebrow">RESTRICTED ACCESS</div>
+
+    <h1>Administrator login</h1>
+
+    <form method="post" class="form">
+
+        <label>
+            Username
+            <input name="username" required>
+        </label>
+
+        <label>
+            Password
+            <div style="display:flex; align-items:center; gap:8px;">
+                <input
+                    type="password"
+                    name="password"
+                    id="adminPassword"
+                    minlength="8"
+                    required
+                    style="flex:1;"
+                >
+
+                <button
+                    type="button"
+                    id="toggleAdminPassword"
+                    style="padding:10px; cursor:pointer;"
+                    aria-label="Show password"
+                >👁️</button>
+            </div>
+        </label>
+
+        <button class="btn primary" type="submit">
+            Sign in
+        </button>
+
+    </form>
+
+</div>
+
+<script>
+document.getElementById("toggleAdminPassword").addEventListener("click", function () {
+    const password = document.getElementById("adminPassword");
+
+    if (password.type === "password") {
+        password.type = "text";
+        this.textContent = "🙈";
+        this.setAttribute("aria-label", "Hide password");
+    } else {
+        password.type = "password";
+        this.textContent = "👁️";
+        this.setAttribute("aria-label", "Show password");
+    }
+});
+</script>
+
+{% endblock %}
