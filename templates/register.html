@@ -41,15 +41,41 @@
             </select>
         </label>
 
-        <label>Password
-            <input type="password" name="password"
-                   minlength="8" required>
-        </label>
+        <label>Password</label>
+        <div style="position:relative; display:flex; align-items:center;">
+            <input
+                type="password"
+                name="password"
+                id="registerPassword"
+                minlength="8"
+                required
+                style="width:100%; padding-right:45px;"
+            >
+            <button
+                type="button"
+                onclick="togglePassword('registerPassword', this)"
+                aria-label="Show password"
+                style="position:absolute; right:10px; background:none; border:none; cursor:pointer; font-size:18px;"
+            >👁️</button>
+        </div>
 
-        <label>Confirm Password
-            <input type="password" name="confirm_password"
-                   minlength="8" required>
-        </label>
+        <label>Confirm Password</label>
+        <div style="position:relative; display:flex; align-items:center;">
+            <input
+                type="password"
+                name="confirm_password"
+                id="confirmPassword"
+                minlength="8"
+                required
+                style="width:100%; padding-right:45px;"
+            >
+            <button
+                type="button"
+                onclick="togglePassword('confirmPassword', this)"
+                aria-label="Show password"
+                style="position:absolute; right:10px; background:none; border:none; cursor:pointer; font-size:18px;"
+            >👁️</button>
+        </div>
 
         <button class="btn primary" type="submit">
             Register
@@ -62,5 +88,21 @@
         <a href="{{ url_for('login') }}">Log in</a>
     </p>
 </div>
+
+<script>
+function togglePassword(inputId, button) {
+    const passwordInput = document.getElementById(inputId);
+
+    if (passwordInput.type === "password") {
+        passwordInput.type = "text";
+        button.textContent = "🙈";
+        button.setAttribute("aria-label", "Hide password");
+    } else {
+        passwordInput.type = "password";
+        button.textContent = "👁️";
+        button.setAttribute("aria-label", "Show password");
+    }
+}
+</script>
 
 {% endblock %}
