@@ -432,6 +432,7 @@ def welcome():
 # STUDENT REGISTRATION
 # --------------------------------------------------
 
+
 @app.route("/register", methods=["GET", "POST"])
 def register():
 
@@ -441,12 +442,28 @@ def register():
         reg = request.form.get("reg_no", "").strip().upper()
         dept = request.form.get("department", "").strip()
         year = request.form.get("year", "").strip()
-        pw = request.form.get("password", "")
 
-        if not all([name, reg, dept, year, pw]) or len(pw) < 6:
+        pw = request.form.get("password", "")
+        confirm_pw = request.form.get("confirm_password", "")
+
+        if not all([name, reg, dept, year, pw, confirm_pw]):
 
             flash(
-                "Complete all fields. Password must contain at least 6 characters.",
+                "Complete all fields.",
+                "error"
+            )
+
+        elif len(pw) < 8:
+
+            flash(
+                "Password must contain at least 8 characters.",
+                "error"
+            )
+
+        elif pw != confirm_pw:
+
+            flash(
+                "Passwords do not match.",
                 "error"
             )
 
@@ -459,12 +476,19 @@ def register():
                     c.execute(
                         """
                         INSERT INTO students(
-                            name, reg_no, department, year, password_hash
+                            name,
+                            reg_no,
+                            department,
+                            year,
+                            password_hash
                         )
                         VALUES(?, ?, ?, ?, ?)
                         """,
                         (
-                            name, reg, dept, year,
+                            name,
+                            reg,
+                            dept,
+                            year,
                             generate_password_hash(pw)
                         )
                     )
