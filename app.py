@@ -517,9 +517,11 @@ def register():
 
 # STUDENT LOGIN
 @app.route("/login", methods=["GET", "POST"])
+
+
 def login():
     if request.method == "POST":
-        reg_no = request.form.get("reg_no", "").strip()
+        reg_no = request.form.get("reg_no", "").strip().upper()
         password = request.form.get("password", "")
 
         if not reg_no or not password:
@@ -532,12 +534,12 @@ def login():
 
         conn = db()
         student = conn.execute(
-            "SELECT * FROM students WHERE reg_no = ?",
+            "SELECT * FROM students WHERE UPPER(reg_no) = ?",
             (reg_no,)
         ).fetchone()
         conn.close()
 
-        if student and check_password_hash(student["password"], password):
+        if student and check_password_hash(student["password_hash"], password):
             session.clear()
             session.permanent = True
             session["student_id"] = student["id"]
@@ -547,7 +549,6 @@ def login():
         return redirect(url_for("login"))
 
     return render_template("login.html")
-
 
 
 # --------------------------------------------------
