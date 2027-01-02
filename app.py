@@ -1140,6 +1140,8 @@ def history():
 
 
 # ADMIN LOGIN
+
+
 @app.route("/admin", methods=["GET", "POST"])
 def admin_login():
     if request.method == "POST":
@@ -1150,10 +1152,6 @@ def admin_login():
             flash("Enter username and password.")
             return redirect(url_for("admin_login"))
 
-        if len(password) < 8:
-            flash("Password must contain at least 8 characters.")
-            return redirect(url_for("admin_login"))
-
         conn = db()
         admin = conn.execute(
             "SELECT * FROM admins WHERE username = ?",
@@ -1161,9 +1159,12 @@ def admin_login():
         ).fetchone()
         conn.close()
 
-       if admin and check_password_hash(admin["password_hash"], password):
+        if admin and check_password_hash(
+            admin["password_hash"], password
+        ):
             session.clear()
             session.permanent = True
+            session["admin"] = True
             session["admin_id"] = admin["id"]
             return redirect(url_for("admin_dashboard"))
 
@@ -1171,6 +1172,7 @@ def admin_login():
         return redirect(url_for("admin_login"))
 
     return render_template("admin.html")
+
 
 
 
