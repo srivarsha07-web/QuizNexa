@@ -1160,7 +1160,7 @@ def admin_login():
         ).fetchone()
         conn.close()
 
-        if admin and check_password_hash(admin["password"], password):
+       if admin and check_password_hash(admin["password_hash"], password):
             session.clear()
             session.permanent = True
             session["admin_id"] = admin["id"]
